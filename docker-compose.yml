@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - ticket-data:/data/db
+  backend-dev:
+    build: ./backend/dev
+    env_file: ./backend/dev/.env
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+  backend-prod:
+    build: ./backend/prod
+    env_file: ./backend/prod/.env
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongo
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend-dev
+      - backend-prod
+volumes:
+  ticket-data:

@@ -1,0 +1,48 @@
+NAME                         IMAGE                      COMMAND                  SERVICE        CREATED          STATUS          PORTS
+multienvapp-backend-dev-1    multienvapp-backend-dev    "gunicorn --bind 0.0…"   backend-dev    59 seconds ago   Up 57 seconds   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+multienvapp-backend-prod-1   multienvapp-backend-prod   "gunicorn --bind 0.0…"   backend-prod   59 seconds ago   Up 57 seconds   0.0.0.0:3002->3002/tcp, [::]:3002->3002/tcp
+multienvapp-frontend-1       multienvapp-frontend       "/docker-entrypoint.…"   frontend       59 seconds ago   Up 55 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+multienvapp-mongo-1          mongo:7                    "docker-entrypoint.s…"   mongo          59 seconds ago   Up 58 seconds   27017/tcp
+http://localhost:3000/ HTTP 200
+http://localhost:3000/dev HTTP 200
+http://localhost:3000/prod HTTP 200
+http://localhost:3001/api/tickets HTTP 200
+{"environment":"Development","tasks":[]}
+
+http://localhost:3002/api/tickets HTTP 200
+{"environment":"Production","tasks":[]}
+
+http://localhost:3000/api/dev/api/tickets HTTP 200
+{"environment":"Development","tasks":[]}
+
+http://localhost:3000/api/prod/api/tickets HTTP 200
+{"environment":"Production","tasks":[]}
+
+backend-dev-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Starting gunicorn 23.0.0
+backend-dev-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Listening at: http://0.0.0.0:3001 (1)
+backend-dev-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Using worker: sync
+backend-dev-1  | [2026-12-20 09:00:22 +0000] [7] [INFO] Booting worker with pid: 7
+backend-dev-1  | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /api/tickets HTTP/1.1" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-dev-1  | 172.18.0.5 - - [20/Dec/2026:09:00:38 +0000] "GET /api/tickets HTTP/1.0" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-dev-1  | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET /api/tickets HTTP/1.1" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-dev-1  | 172.18.0.5 - - [20/Dec/2026:09:01:17 +0000] "GET /api/tickets HTTP/1.0" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+frontend-1     | 2026/12/20 09:00:23 [notice] 1#1: start worker process 30
+frontend-1     | 2026/12/20 09:00:23 [notice] 1#1: start worker process 31
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET / HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /dev HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /prod HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /api/dev/api/tickets HTTP/1.1" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /api/prod/api/tickets HTTP/1.1" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET / HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET /dev HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET /prod HTTP/1.1" 200 644 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET /api/dev/api/tickets HTTP/1.1" 200 41 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+frontend-1     | 172.18.0.1 - - [20/Dec/2026:09:01:18 +0000] "GET /api/prod/api/tickets HTTP/1.1" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0" "-"
+backend-prod-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Starting gunicorn 23.0.0
+backend-prod-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Listening at: http://0.0.0.0:3002 (1)
+backend-prod-1  | [2026-12-20 09:00:22 +0000] [1] [INFO] Using worker: sync
+backend-prod-1  | [2026-12-20 09:00:22 +0000] [7] [INFO] Booting worker with pid: 7
+backend-prod-1  | 172.18.0.1 - - [20/Dec/2026:09:00:38 +0000] "GET /api/tickets HTTP/1.1" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-prod-1  | 172.18.0.5 - - [20/Dec/2026:09:00:38 +0000] "GET /api/tickets HTTP/1.0" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-prod-1  | 172.18.0.1 - - [20/Dec/2026:09:01:17 +0000] "GET /api/tickets HTTP/1.1" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
+backend-prod-1  | 172.18.0.5 - - [20/Dec/2026:09:01:18 +0000] "GET /api/tickets HTTP/1.0" 200 40 "-" "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.22000; en-US) PowerShell/7.7.0"
