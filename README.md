@@ -1,5 +1,23 @@
 # MultiEnv Ticket Management
-
+multienv/
+├── docker-compose.yml
+├── backend/
+│   ├── dev/
+│   │   ├── app.py
+│   │   ├── requirements.txt
+│   │   ├── Dockerfile
+│   │   └── .env
+│   └── prod/
+│       ├── app.py
+│       ├── requirements.txt
+│       ├── Dockerfile
+│       └── .env
+└── frontend/
+    ├── app.py
+    ├── requirements.txt
+    ├── Dockerfile
+    └── .env
+    
 Local Docker Compose deployment of a React dashboard, two Flask APIs and MongoDB.
 
 ## Prerequisites
@@ -23,17 +41,15 @@ The frontend build uses Node and serves static files with Nginx. Nginx forwards 
 
 This deployment uses the local computer, so no EC2 instance or cloud configuration was used. The local database is intended for demonstration. Existing templates allow ticket creation at the backend root URLs. Data persists across container restarts.
 
-## Verification
-
-```powershell
-Invoke-RestMethod http://localhost:3001/api/tickets
-Invoke-RestMethod http://localhost:3002/api/tickets
-Invoke-RestMethod http://localhost:3000/api/dev/api/tickets
-Invoke-RestMethod http://localhost:3000/api/prod/api/tickets
-docker compose logs --tail 30 backend-dev backend-prod frontend
-```
-
-HTTP 200 and the corresponding environment name indicate successful API communication. Empty task lists are expected on a new database. See evidence/verification.txt for recorded results.
+Accessing the Application
+Frontend: http://localhost:3000/
+Development Environment: http://localhost:3001/dev
+Production Environment: http://localhost:3002/prod
+Security Considerations
+Never commit .env files to version control
+Use different MongoDB databases for dev and prod
+Implement proper authentication
+Use secure headers
 
 ## Troubleshooting
 
@@ -52,10 +68,6 @@ docker compose down
 ```
 
 The named database volume remains after `down`. Rebuild with `docker compose up -d --build` after code changes.
-
-## VIVA notes
-
-Explain how Compose creates service DNS names, how Nginx forwards requests, why each API uses a different database, and how the named volume preserves data. Demonstrate both dashboard routes, API responses and container status. Use logs to diagnose connection failures.
 
 ## Screenshot evidence
 
